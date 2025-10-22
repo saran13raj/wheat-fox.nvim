@@ -2,7 +2,9 @@
 
 A warm, earthy dark colorscheme for Neovim based on the paddy-wolf color palette.
 
-![wheat-fox theme preview](https://via.placeholder.com/800x400/1c1b1a/e6d3a9?text=wheat-fox+Theme+Preview)
+<p align="center">
+  <img src="screenshot-1.png" width="1000" >
+</p>
 
 ## ✨ Features
 
@@ -120,4 +122,3 @@ MIT License - see [LICENSE](./LICENSE) for more information.
 ## 🙏 Acknowledgments
 
 - Inspired by the paddy-wolf color palette
-
