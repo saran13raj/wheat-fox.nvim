@@ -43,7 +43,7 @@ function M.get(p)
     -- Search
     Search = { bg = p.search_bg, fg = p.search_fg },
     IncSearch = { reverse = true },
-    CurSearch = { bg = p.search_bg, fg = p.search_fg },
+    CurSearch = { bg = p.orange_bright, fg = p.search_fg },
     Substitute = { fg = p.bg0, bg = p.func },
 
     -- Vertical splits
@@ -301,4 +301,3 @@ function M.get(p)
 end
 
 return M
-

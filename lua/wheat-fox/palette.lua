@@ -1,7 +1,6 @@
 -- wheat-fox color palette
 local M = {}
 
--- Paddy Wolf inspired color palette extracted from your theme
 local palette = {
   -- Background colors
   bg0 = "#0D0C0C", -- main background (Normal)
@@ -59,7 +58,7 @@ local palette = {
   blue = "#6394bf", -- DiagnosticInfo
   blue_bright = "#2ee2fa", -- GitSignsChange
   cyan = "#73b4ac", -- MoreMsg
-  cyan_escape = "#62a594", -- @string.escape
+  cyan_escape = "#35b3c4", -- @string.escape
 
   -- Brown/Tan colors (fox theme)
   brown = "#ac826e", -- Delimiter

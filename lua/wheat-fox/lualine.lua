@@ -4,7 +4,7 @@ local M = {}
 function M.get()
   local p = require("wheat-fox.palette").get()
 
-  local paddy_wolf_lualine = {
+  local wheat_fox_lualine = {
     -- Normal mode
     normal = {
       a = { bg = p.func, fg = p.bg0, gui = "bold" },
@@ -49,8 +49,7 @@ function M.get()
     },
   }
 
-  return paddy_wolf_lualine
+  return wheat_fox_lualine
 end
 
 return M
-

@@ -131,7 +131,7 @@ function M.colorscheme()
     vim.api.nvim_set_hl(0, group, final_settings)
   end
 
-  -- Apply terminal colors if enabled (ANSI colors for Paddy Wolf)
+  -- Apply terminal colors if enabled (ANSI colors for Wheat Fox)
   if M.config.options.terminal_colors then
     -- Dark colors (0-7)
     vim.g.terminal_color_0 = palette.bg0 -- Black: #0D0C0C
@@ -200,4 +200,3 @@ function M.load()
 end
 
 return M
-
