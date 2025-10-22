@@ -1,0 +1,114 @@
+*wheat-fox.txt*     A warm, earthy fox-inspired colorscheme for Neovim
+
+==============================================================================
+CONTENTS                                           *wheat-fox-contents*
+
+Introduction ....................... |wheat-fox-intro|
+Installation ....................... |wheat-fox-install|
+Configuration ...................... |wheat-fox-config|
+Highlight Groups ................... |wheat-fox-highlights|
+Lualine Theme ...................... |wheat-fox-lualine|
+License ............................ |wheat-fox-license|
+
+
+==============================================================================
+INTRODUCTION                                         *wheat-fox-intro*
+
+wheat-fox is a warm, earthy colorscheme for Neovim based on the 
+paddy-wolf color palette. It features a dark variant with warm colors 
+that are easy on the eyes during long coding sessions.
+
+
+==============================================================================
+INSTALLATION                                         *wheat-fox-install*
+
+Using packer.nvim:
+>
+  use 'saran13raj/wheat-fox.nvim'
+<
+
+After installation, set the colorscheme in your |init.lua|:
+>
+  require('wheat-fox').setup()
+  vim.cmd.colorscheme('wheat-fox')
+<
+
+
+==============================================================================
+CONFIGURATION                                        *wheat-fox-config*
+
+You can configure the theme by passing options to the setup function:
+
+>
+  require('wheat-fox').setup({
+    transparent = false,       -- Enable this to disable setting the background color
+    terminal_colors = true,    -- Configure the color of `:terminal` vim
+    styles = {
+      comments = {},           -- For modifying the highlight groups of comments
+      conditionals = {},
+      loops = {},
+      functions = {},
+      keywords = {},
+      strings = {},
+      variables = {},
+      numbers = {},
+      booleans = {},
+      properties = {},
+      types = {},
+      operators = {},
+    },
+    sidebars = { "qf", "help" }, -- Set the theme for the listed sidebars and floating windows
+    floats = { "help", "terminal", "packer" },
+  })
+<
+
+
+==============================================================================
+LUALINE THEME                                        *wheat-fox-lualine*
+
+To use the wheat-fox theme with lualine, add this to your lualine configuration:
+>
+  require('lualine').setup {
+    options = {
+      theme = 'wheat-fox'
+    }
+  }
+<
+
+
+==============================================================================
+HIGHLIGHT GROUPS                                *wheat-fox-highlights*
+
+wheat-fox provides highlight groups for:
+- All builtin Neovim groups
+- Treesitter syntax groups
+- LSP semantic tokens
+- Common plugins (NvimTree, Telescope, etc.)
+
+
+==============================================================================
+LICENSE                                              *wheat-fox-license*
+
+MIT License
+
+Copyright (c) 2025 Saran
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+vim:tw=78:ts=8:ft=help:norl:
