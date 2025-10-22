@@ -4,213 +4,225 @@ local M = {}
 function M.get(p)
   local theme = {
     -- Editor colors
-    Normal = { fg = p.fg, bg = p.bg1 },
+    Normal = { fg = p.fg, bg = p.bg0 },
     NormalNC = { fg = p.fg, bg = p.bg0 },
     NormalFloat = { fg = p.fg, bg = p.bg2 },
-    FloatBorder = { fg = p.blue, bg = p.bg2 },
-    FloatTitle = { fg = p.orange, bg = p.bg2, bold = true },
-    
+    FloatBorder = { fg = p.brown, bg = p.bg2 },
+    FloatTitle = { fg = p.func, bg = p.bg2, bold = true },
+
     -- Status line
-    StatusLine = { fg = p.fg, bg = p.bg2 },
-    StatusLineNC = { fg = p.gray, bg = p.bg0 },
-    TabLine = { fg = p.fg_dark, bg = p.bg2 },
-    TabLineFill = { bg = p.bg2 },
-    TabLineSel = { fg = p.bg0, bg = p.orange, bold = true },
-    
+    StatusLine = { fg = p.fg_subtle, bg = p.bg0 },
+    StatusLineNC = { fg = p.fg, bg = p.bg1 },
+    TabLine = { fg = p.fg, bg = p.bg1 },
+    TabLineFill = { bg = p.bg1 },
+    TabLineSel = { fg = p.orange_alt, bg = p.bg1 },
+
     -- Visual elements
-    Visual = { bg = p.bg3 },
-    VisualNOS = { bg = p.bg3 },
-    
+    Visual = { bg = p.visual_bg },
+    VisualNOS = { bg = p.visual_bg },
+
     -- Line numbers and gutters
-    LineNr = { fg = p.bg4 },
-    CursorLineNr = { fg = p.yellow, bg = p.bg2 },
-    SignColumn = { bg = p.bg1 },
-    ColorColumn = { bg = p.bg2 },
-    CursorColumn = { bg = p.bg2 },
-    CursorLine = { bg = p.bg2 },
-    
+    LineNr = { fg = p.fg_inactive },
+    CursorLineNr = { fg = p.cursor_line_nr },
+    SignColumn = { bg = p.bg0 },
+    ColorColumn = { bg = p.bg3 },
+    CursorColumn = { bg = p.cursor_line },
+    CursorLine = { bg = p.cursor_line },
+
     -- Folds
-    Folded = { fg = p.gray, bg = p.bg2 },
-    FoldColumn = { fg = p.gray, bg = p.bg2 },
-    
+    Folded = { bg = p.bg3 },
+    FoldColumn = { fg = p.fg },
+
     -- Popups and floating windows
-    Pmenu = { fg = p.fg, bg = p.bg2 },
-    PmenuSel = { fg = p.bg0, bg = p.blue },
-    PmenuSbar = { bg = p.bg3 },
-    PmenuThumb = { bg = p.gray },
-    WildMenu = { fg = p.bg0, bg = p.blue },
-    
+    Pmenu = { fg = p.pmenu_fg, bg = p.bg4 },
+    PmenuSel = { bg = p.bg3 },
+    PmenuSbar = { bg = p.pmenu_thumb },
+    PmenuThumb = { bg = p.pmenu_thumb },
+    WildMenu = { fg = p.fg, bg = p.wildmenu_bg },
+
     -- Search
-    Search = { fg = p.bg0, bg = p.yellow },
-    IncSearch = { fg = p.bg0, bg = p.orange },
-    CurSearch = { fg = p.bg0, bg = p.orange },
-    Substitute = { fg = p.bg0, bg = p.red },
-    
+    Search = { bg = p.search_bg, fg = p.search_fg },
+    IncSearch = { reverse = true },
+    CurSearch = { bg = p.search_bg, fg = p.search_fg },
+    Substitute = { fg = p.bg0, bg = p.func },
+
     -- Vertical splits
-    VertSplit = { fg = p.bg4, bg = p.none },
-    
+    VertSplit = { fg = p.fg },
+    WinSeparator = { fg = p.win_separator, bg = p.none },
+
     -- Whitespace
-    Whitespace = { fg = p.bg3 },
-    
+    Whitespace = { fg = p.brown_delimiter },
+
     -- Special highlights
-    NonText = { fg = p.bg3 },
-    EndOfBuffer = { fg = p.bg1 },
-    SpecialKey = { fg = p.bg3 },
-    
+    NonText = { fg = p.non_text },
+    EndOfBuffer = { fg = p.bg0 },
+    SpecialKey = { fg = p.non_text },
+
     -- Title
-    Title = { fg = p.orange, bold = true },
-    
+    Title = { fg = p.fg },
+
     -- Messages
-    ErrorMsg = { fg = p.red, bg = p.bg2, bold = true },
-    WarningMsg = { fg = p.yellow, bg = p.bg2, bold = true },
-    ModeMsg = { fg = p.blue, bold = true },
-    MoreMsg = { fg = p.blue, bold = true },
-    Question = { fg = p.cyan, bold = true },
-    
+    ErrorMsg = { fg = p.red },
+    WarningMsg = { fg = p.orange },
+    ModeMsg = { fg = p.fg_subtle },
+    MoreMsg = { fg = p.cyan },
+    Question = { fg = p.question, bold = true },
+
     -- Match brackets/words
-    MatchParen = { fg = p.bg0, bg = p.blue, bold = true },
-    MatchWord = { bg = p.bg3 },
-    
+    MatchParen = { bg = p.bg4, reverse = true },
+    MatchWord = { bg = p.cursor_line },
+
     -- Spell checking
-    SpellBad = { fg = p.red, undercurl = true, sp = p.red },
-    SpellCap = { fg = p.cyan, undercurl = true, sp = p.cyan },
+    SpellBad = { fg = p.error, undercurl = true, sp = p.error },
+    SpellCap = { fg = p.cyan_escape, undercurl = true, sp = p.cyan_escape },
     SpellLocal = { fg = p.blue, undercurl = true, sp = p.blue },
     SpellRare = { fg = p.purple, undercurl = true, sp = p.purple },
-    
+
     -- Diff
-    DiffAdd = { bg = p.bg2 },
-    DiffChange = { bg = p.bg2 },
-    DiffDelete = { bg = p.bg2 },
-    DiffText = { bg = p.bg4 },
-    
+    DiffAdd = { bg = p.green_subtle },
+    DiffDelete = { bg = p.red_subtle },
+    DiffChange = { bg = p.diff_change_bg },
+    DiffText = { fg = p.pmenu_fg, bg = p.diff_change_bg },
+
     -- Git signs
-    GitSignsAdd = { fg = p.green },
-    GitSignsChange = { fg = p.blue },
-    GitSignsDelete = { fg = p.red },
-    
+    GitSignsAdd = { fg = p.green_bright },
+    GitSignsChange = { fg = p.blue_bright },
+    GitSignsDelete = { fg = p.error },
+    GitSignsCurrentLineBlame = { fg = p.gray },
+
     -- Diagnostics
-    DiagnosticError = { fg = p.red },
+    DiagnosticError = { fg = p.error },
     DiagnosticWarn = { fg = p.yellow },
     DiagnosticInfo = { fg = p.blue },
-    DiagnosticHint = { fg = p.cyan },
-    DiagnosticUnderlineError = { sp = p.red, undercurl = true },
+    DiagnosticHint = { fg = p.green_bright },
+    DiagnosticUnderlineError = { sp = p.error, undercurl = true },
     DiagnosticUnderlineWarn = { sp = p.yellow, undercurl = true },
     DiagnosticUnderlineInfo = { sp = p.blue, undercurl = true },
-    DiagnosticUnderlineHint = { sp = p.cyan, undercurl = true },
-    
+    DiagnosticUnderlineHint = { sp = p.green_bright, undercurl = true },
+
     -- Syntax highlighting
-    Comment = { fg = p.gray, italic = true },
-    
-    Constant = { fg = p.cyan },
-    String = { fg = p.green },
-    Character = { fg = p.green },
-    Number = { fg = p.purple },
-    Boolean = { fg = p.purple, bold = true },
-    Float = { fg = p.purple },
-    
-    Identifier = { fg = p.orange },
-    Function = { fg = p.blue },
-    
-    Statement = { fg = p.red },
-    Conditional = { fg = p.red },
-    Repeat = { fg = p.red },
-    Label = { fg = p.red },
-    Operator = { fg = p.orange },
-    Keyword = { fg = p.red },
-    Exception = { fg = p.red },
-    
-    PreProc = { fg = p.cyan },
-    Include = { fg = p.red },
-    Define = { fg = p.red },
-    Macro = { fg = p.cyan },
-    PreCondit = { fg = p.cyan },
-    
-    Type = { fg = p.yellow },
-    StorageClass = { fg = p.orange },
-    Structure = { fg = p.blue },
-    Typedef = { fg = p.yellow },
-    
-    Special = { fg = p.cyan },
-    SpecialChar = { fg = p.cyan },
-    Tag = { fg = p.cyan },
-    Delimiter = { fg = p.fg },
-    SpecialComment = { fg = p.gray, bold = true },
-    Debug = { fg = p.orange },
-    
-    Underlined = { fg = p.cyan, underline = true },
-    
-    Ignore = { fg = p.gray },
-    
-    Error = { fg = p.red, bg = p.bg2, bold = true },
-    
-    Todo = { fg = p.yellow, bg = p.bg2, bold = true },
-    
+    Comment = { fg = p.comment, italic = true },
+
+    Constant = { fg = p.green },
+    String = { fg = p.orange_bright },
+    Character = { fg = p.orange_bright },
+    Number = { fg = p.number },
+    Boolean = { fg = p.green_bool },
+    Float = { fg = p.number },
+
+    Identifier = { fg = p.fg_alt },
+    Function = { fg = p.func },
+
+    Statement = { fg = p.keyword },
+    Conditional = { fg = p.keyword },
+    Repeat = { fg = p.keyword },
+    Label = { fg = p.keyword },
+    Operator = { fg = p.operator },
+    Keyword = { fg = p.keyword, italic = true },
+    Exception = { fg = p.keyword },
+
+    PreProc = { fg = p.green },
+    Include = { fg = p.keyword },
+    Define = { fg = p.keyword },
+    Macro = { fg = p.green },
+    PreCondit = { fg = p.green },
+
+    Type = { fg = p.yellow_type, italic = true },
+    StorageClass = { fg = p.yellow_type },
+    Structure = { fg = p.yellow_type },
+    Typedef = { fg = p.yellow_type },
+
+    Special = { fg = p.cyan_escape },
+    SpecialChar = { fg = p.cyan_escape },
+    Tag = { fg = p.green_tag },
+    Delimiter = { fg = p.brown },
+    SpecialComment = { fg = p.comment, bold = true },
+    Debug = { fg = p.func },
+
+    Underlined = { fg = p.green_uri, underline = true },
+
+    Ignore = { fg = p.comment },
+
+    Error = { fg = p.red },
+
+    Todo = { fg = p.yellow, bold = true },
+
+    -- UFO folding
+    UfoFoldedEllipsis = { bg = p.fold_ellipsis_bg, fg = p.fold_ellipsis_fg },
+
     -- Treesitter syntax highlighting
-    ["@comment"] = { fg = p.gray, italic = true },
-    ["@comment.documentation"] = { fg = p.gray1, italic = true },
-    
-    ["@variable"] = { fg = p.fg },
-    ["@variable.builtin"] = { fg = p.red, italic = true },
-    ["@variable.parameter"] = { fg = p.orange },
-    ["@variable.member"] = { fg = p.fg },
-    
-    ["@constant"] = { fg = p.cyan },
-    ["@constant.builtin"] = { fg = p.red, italic = true },
-    ["@constant.macro"] = { fg = p.cyan },
-    
-    ["@string"] = { fg = p.green },
-    ["@string.regex"] = { fg = p.green1 },
-    ["@string.escape"] = { fg = p.cyan },
-    ["@string.special"] = { fg = p.cyan },
-    
-    ["@character"] = { fg = p.green },
-    ["@number"] = { fg = p.purple },
-    ["@boolean"] = { fg = p.purple, bold = true },
-    ["@float"] = { fg = p.purple },
-    
-    ["@function"] = { fg = p.blue },
-    ["@function.builtin"] = { fg = p.red, italic = true },
-    ["@function.call"] = { fg = p.blue },
-    ["@function.macro"] = { fg = p.red },
-    
-    ["@keyword"] = { fg = p.red },
-    ["@keyword.coroutine"] = { fg = p.red, italic = true },
-    ["@keyword.function"] = { fg = p.red },
-    ["@keyword.operator"] = { fg = p.orange },
-    ["@keyword.return"] = { fg = p.red },
-    
-    ["@keyword.conditional"] = { fg = p.red },
-    ["@keyword.repeat"] = { fg = p.red },
-    ["@keyword.exception"] = { fg = p.red },
-    
-    ["@operator"] = { fg = p.orange },
-    ["@keyword.import"] = { fg = p.red },
-    
-    ["@punctuation.delimiter"] = { fg = p.gray2 },
-    ["@punctuation.bracket"] = { fg = p.fg },
-    ["@punctuation.special"] = { fg = p.cyan },
-    
-    ["@constructor"] = { fg = p.blue },
-    ["@tag"] = { fg = p.red },
-    ["@tag.attribute"] = { fg = p.yellow },
-    ["@tag.delimiter"] = { fg = p.gray2 },
-    
-    ["@type"] = { fg = p.yellow },
-    ["@type.builtin"] = { fg = p.yellow, italic = true },
-    ["@type.qualifier"] = { fg = p.red },
-    ["@type.definition"] = { fg = p.yellow },
-    
-    ["@attribute"] = { fg = p.cyan },
-    ["@property"] = { fg = p.orange },
-    
-    ["@label"] = { fg = p.blue },
+    ["@comment"] = { fg = p.comment, italic = true },
+    ["@comment.documentation"] = { fg = p.comment, italic = true },
+    ["@comment.tsx"] = { fg = p.comment, italic = true },
+
+    ["@variable"] = { fg = p.fg_alt },
+    ["@variable.builtin"] = { fg = p.brown_builtin, italic = true },
+    ["@variable.parameter"] = { fg = p.parameter, italic = true },
+    ["@variable.member"] = { fg = p.yellow_property },
+
+    ["@constant"] = { fg = p.green },
+    ["@constant.builtin"] = { fg = p.green },
+    ["@constant.macro"] = { fg = p.green },
+    ["@constant.tsx"] = { fg = p.green },
+
+    ["@string"] = { fg = p.orange_bright },
+    ["@string.regex"] = { fg = p.purple },
+    ["@string.escape"] = { fg = p.cyan_escape },
+    ["@string.special"] = { fg = p.cyan_escape },
+
+    ["@character"] = { fg = p.orange_bright },
+    ["@number"] = { fg = p.number },
+    ["@boolean"] = { fg = p.green_bool },
+    ["@float"] = { fg = p.number },
+
+    ["@function"] = { fg = p.func },
+    ["@function.builtin"] = { fg = p.func_builtin },
+    ["@function.call"] = { fg = p.func },
+    ["@function.macro"] = { fg = p.func_builtin },
+    ["@function.method"] = { fg = p.func_method, italic = true, bold = false },
+
+    ["@keyword"] = { fg = p.keyword, italic = true },
+    ["@keyword.coroutine"] = { fg = p.keyword, italic = true },
+    ["@keyword.function"] = { fg = p.keyword, italic = true },
+    ["@keyword.operator"] = { fg = p.keyword_operator, italic = true },
+    ["@keyword.return"] = { fg = p.keyword, italic = true },
+
+    ["@keyword.conditional"] = { fg = p.keyword, italic = true },
+    ["@keyword.repeat"] = { fg = p.keyword, italic = true },
+    ["@keyword.exception"] = { fg = p.keyword, italic = true },
+
+    ["@operator"] = { fg = p.operator },
+    ["@keyword.import"] = { fg = p.keyword, italic = true },
+
+    ["@punctuation"] = { fg = p.brown },
+    ["@punctuation.delimiter"] = { fg = p.brown_delimiter },
+    ["@punctuation.bracket"] = { fg = p.brown_punctuation },
+    ["@punctuation.special"] = { fg = p.brown },
+
+    ["@constructor"] = { fg = p.yellow_type },
+    ["@tag"] = { fg = p.green_tag, bold = false, underline = false },
+    ["@tag.attribute"] = { fg = p.attribute, italic = true },
+    ["@tag.delimiter"] = { fg = p.brown_delimiter },
+
+    ["@type"] = { fg = p.yellow_type, italic = true, underline = false },
+    ["@type.builtin"] = { fg = p.yellow_type_alt, italic = true, underline = false },
+    ["@type.qualifier"] = { fg = p.keyword, italic = true },
+    ["@type.definition"] = { fg = p.yellow_type, italic = true },
+    ["@type.tsx"] = { underline = false },
+
+    ["@attribute"] = { fg = p.attribute },
+    ["@property"] = { fg = p.yellow_property, bold = false },
+
+    ["@label"] = { fg = p.keyword },
     ["@none"] = { fg = p.fg },
-    
-    ["@conditional"] = { fg = p.red },
-    ["@repeat"] = { fg = p.red },
-    ["@debug"] = { fg = p.orange },
+
+    ["@conditional"] = { fg = p.keyword, italic = true },
+    ["@repeat"] = { fg = p.keyword, italic = true },
+    ["@debug"] = { fg = p.func },
     ["@error"] = { fg = p.red },
-    
+
+    ["@parameter"] = { fg = p.parameter, italic = true },
+
     -- LSP Semantic Tokens
     ["@lsp.type.comment"] = { link = "@comment" },
     ["@lsp.type.keyword"] = { link = "@keyword" },
@@ -220,53 +232,73 @@ function M.get(p)
     ["@lsp.type.variable"] = {},
     ["@lsp.typemod.function.builtin"] = { link = "@function.builtin" },
     ["@lsp.typemod.variable.global"] = { link = "@constant" },
-    
+
     -- Treesitter specific
-    ["@namespace"] = { fg = p.cyan, italic = true },
-    ["@module"] = { fg = p.cyan, italic = true },
-    
+    ["@namespace"] = { fg = p.yellow_namespace },
+    ["@module"] = { fg = p.yellow_namespace },
+
     -- HTML specific
-    ["@tag.html"] = { fg = p.red },
-    ["@tag.attribute.html"] = { fg = p.yellow },
-    ["@text.literal.markdown"] = { fg = p.green },
-    ["@markup.raw.markdown"] = { fg = p.cyan },
-    ["@markup.heading"] = { fg = p.orange, bold = true },
-    ["@markup.strong"] = { bold = true },
-    ["@markup.italic"] = { italic = true },
-    ["@markup.list"] = { fg = p.red },
-    ["@markup.quote"] = { fg = p.gray },
-    ["@markup.link"] = { fg = p.blue, underline = true },
-    ["@markup.link.label"] = { fg = p.yellow },
-    ["@markup.link.url"] = { fg = p.cyan, underline = true },
-    
+    ["@tag.html"] = { fg = p.green_tag, bold = false },
+    ["@tag.attribute.html"] = { fg = p.attribute, italic = true },
+    ["@text.literal.markdown"] = { fg = p.yellow_literal },
+    ["@markup.raw.markdown"] = { fg = p.yellow_literal },
+    ["@markup.heading"] = { fg = p.text_title, bold = true },
+    ["@markup.strong"] = { fg = p.text_strong, bold = false },
+    ["@markup.italic"] = { fg = p.text_emphasis, italic = true },
+    ["@markup.list"] = { fg = p.func },
+    ["@markup.quote"] = { fg = p.gray_quote, italic = true },
+    ["@markup.link"] = { fg = p.green_uri, underline = false },
+    ["@markup.link.label"] = { fg = p.attribute },
+    ["@markup.link.url"] = { fg = p.green_uri, underline = false },
+
+    -- Markdown specific
+    ["@text.title"] = { fg = p.text_title },
+    ["@text.quote"] = { fg = p.gray_quote, italic = true },
+    ["@text.literal"] = { fg = p.yellow_literal },
+    ["@text.strong"] = { fg = p.text_strong, bold = false },
+    ["@text.emphasis"] = { fg = p.text_emphasis, italic = true },
+    ["@text.uri"] = { fg = p.green_uri, underline = false },
+    ["@text.diff.add"] = { fg = p.diff_add },
+    ["@text.diff.delete"] = { fg = p.diff_delete },
+
     -- CSS specific
-    ["@property.css"] = { fg = p.orange },
-    ["@property.unspecified.css"] = { fg = p.orange },
-    ["@type.css"] = { fg = p.yellow },
-    ["@tag.css"] = { fg = p.blue },
-    ["@string.escape.css"] = { fg = p.cyan },
-    
+    ["@property.css"] = { fg = p.yellow_property },
+    ["@property.unspecified.css"] = { fg = p.yellow_property },
+    ["@type.css"] = { fg = p.yellow_type },
+    ["@tag.css"] = { fg = p.green_tag },
+    ["@string.escape.css"] = { fg = p.cyan_escape },
+
     -- JavaScript specific
-    ["@constructor.javascript"] = { fg = p.blue },
-    ["@function.method.javascript"] = { fg = p.blue },
-    ["@property.javascript"] = { fg = p.orange },
-    ["@variable.javascript"] = { fg = p.fg },
-    
+    ["@constructor.javascript"] = { fg = p.yellow_type },
+    ["@function.method.javascript"] = { fg = p.func_method, italic = true },
+    ["@property.javascript"] = { fg = p.yellow_property },
+    ["@variable.javascript"] = { fg = p.fg_alt },
+
     -- Python specific
-    ["@function.method.python"] = { fg = p.blue },
-    ["@property.python"] = { fg = p.orange },
-    ["@parameter.python"] = { fg = p.orange },
-    
+    ["@function.method.python"] = { fg = p.func_method, italic = true },
+    ["@property.python"] = { fg = p.yellow_property },
+    ["@parameter.python"] = { fg = p.parameter, italic = true },
+
     -- TSX specific
-    ["@property.tsx"] = { fg = p.orange },
-    ["@tag.attribute.tsx"] = { fg = p.yellow },
-    
+    ["@property.tsx"] = { fg = p.yellow_property },
+    ["@tag.attribute.tsx"] = { fg = p.attribute, italic = true },
+
     -- Lua specific
-    ["@constructor.lua"] = { fg = p.blue },
-    ["@field.lua"] = { fg = p.orange },
+    ["@constructor.lua"] = { fg = p.yellow_type },
+    ["@field.lua"] = { fg = p.yellow_property },
+
+    -- Terminal
+    Terminal = { fg = p.fg, bg = p.bg1 },
+
+    -- QuickFix
+    QuickFixLine = { bg = p.bg2 },
+
+    -- Directory
+    Directory = { fg = p.fg },
   }
-  
+
   return theme
 end
 
 return M
+

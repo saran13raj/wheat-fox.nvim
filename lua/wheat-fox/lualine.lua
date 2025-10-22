@@ -2,54 +2,55 @@
 local M = {}
 
 function M.get()
-  local wheat_fox = require('wheat-fox.palette').get()
-  
-  local wheat_fox_lualine = {
+  local p = require("wheat-fox.palette").get()
+
+  local paddy_wolf_lualine = {
     -- Normal mode
     normal = {
-      a = { bg = wheat_fox.red, fg = wheat_fox.bg0, gui = 'bold' },
-      b = { bg = wheat_fox.bg4, fg = wheat_fox.fg },
-      c = { bg = wheat_fox.bg2, fg = wheat_fox.fg },
+      a = { bg = p.func, fg = p.bg0, gui = "bold" },
+      b = { bg = p.bg1, fg = p.fg },
+      c = { bg = p.bg0, fg = p.fg_subtle },
     },
     -- Insert mode
     insert = {
-      a = { bg = wheat_fox.blue, fg = wheat_fox.bg0, gui = 'bold' },
-      b = { bg = wheat_fox.bg4, fg = wheat_fox.fg },
-      c = { bg = wheat_fox.bg2, fg = wheat_fox.fg },
+      a = { bg = p.green_bright, fg = p.bg0, gui = "bold" },
+      b = { bg = p.bg1, fg = p.fg },
+      c = { bg = p.bg0, fg = p.fg_subtle },
     },
     -- Visual mode
     visual = {
-      a = { bg = wheat_fox.purple, fg = wheat_fox.bg0, gui = 'bold' },
-      b = { bg = wheat_fox.bg4, fg = wheat_fox.fg },
-      c = { bg = wheat_fox.bg2, fg = wheat_fox.fg },
+      a = { bg = p.purple, fg = p.bg0, gui = "bold" },
+      b = { bg = p.bg1, fg = p.fg },
+      c = { bg = p.bg0, fg = p.fg_subtle },
     },
     -- Replace mode
     replace = {
-      a = { bg = wheat_fox.green, fg = wheat_fox.bg0, gui = 'bold' },
-      b = { bg = wheat_fox.bg4, fg = wheat_fox.fg },
-      c = { bg = wheat_fox.bg2, fg = wheat_fox.fg },
+      a = { bg = p.error, fg = p.bg0, gui = "bold" },
+      b = { bg = p.bg1, fg = p.fg },
+      c = { bg = p.bg0, fg = p.fg_subtle },
     },
     -- Command mode
     command = {
-      a = { bg = wheat_fox.yellow, fg = wheat_fox.bg0, gui = 'bold' },
-      b = { bg = wheat_fox.bg4, fg = wheat_fox.fg },
-      c = { bg = wheat_fox.bg2, fg = wheat_fox.fg },
+      a = { bg = p.cursor_line_nr, fg = p.bg0, gui = "bold" },
+      b = { bg = p.bg1, fg = p.fg },
+      c = { bg = p.bg0, fg = p.fg_subtle },
     },
     -- Terminal mode
     terminal = {
-      a = { bg = wheat_fox.cyan, fg = wheat_fox.bg0, gui = 'bold' },
-      b = { bg = wheat_fox.bg4, fg = wheat_fox.fg },
-      c = { bg = wheat_fox.bg2, fg = wheat_fox.fg },
+      a = { bg = p.cyan_escape, fg = p.bg0, gui = "bold" },
+      b = { bg = p.bg1, fg = p.fg },
+      c = { bg = p.bg0, fg = p.fg_subtle },
     },
     -- Inactive statusline
     inactive = {
-      a = { bg = wheat_fox.bg1, fg = wheat_fox.gray },
-      b = { bg = wheat_fox.bg1, fg = wheat_fox.gray },
-      c = { bg = wheat_fox.bg1, fg = wheat_fox.gray },
+      a = { bg = p.bg1, fg = p.fg_inactive },
+      b = { bg = p.bg1, fg = p.fg_inactive },
+      c = { bg = p.bg1, fg = p.fg_inactive },
     },
   }
-  
-  return wheat_fox_lualine
+
+  return paddy_wolf_lualine
 end
 
 return M
+
